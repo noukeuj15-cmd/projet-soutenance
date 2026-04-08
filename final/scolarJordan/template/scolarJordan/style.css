@@ -1,0 +1,176 @@
+/* Formes et Coupures */
+.clip-hex { 
+    clip-path: polygon(5% 0%, 95% 0%, 100% 50%, 95% 100%, 5% 100%, 0% 50%); 
+}
+
+/* Animations */
+.fade-in { 
+    animation: fadeIn 0.4s ease-out forwards; 
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(15px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+/* Éléments Communs */
+.logo-circle {
+    width: 5rem; height: 5rem; border-radius: 9999px;
+    background: linear-gradient(to bottom right, #ff5e62, #b06ab3);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    color: white; font-size: 1.875rem; font-weight: 700; font-style: italic;
+}
+
+.input-field {
+    width: 100%; background-color: #f0f0f0; padding: 0.6rem 1.5rem;
+    outline: none; font-size: 0.875rem;
+    clip-path: polygon(5% 0%, 95% 0%, 100% 50%, 95% 100%, 5% 100%, 0% 50%);
+}
+
+.btn-gradient {
+    color: white; font-weight: 600;
+    background: linear-gradient(to right, #ff5e62, #b06ab3);
+    clip-path: polygon(5% 0%, 95% 0%, 100% 50%, 95% 100%, 5% 100%, 0% 50%);
+    transition: all 0.2s;
+}
+
+.btn-gradient:hover { transform: scale(1.05); cursor: pointer; }
+
+.nav-btn {
+    display: flex; align-items: center; gap: 1rem; padding: 1rem;
+    font-size: 0.875rem; font-weight: 700; color: #6b7280;
+    border-radius: 1rem; transition: all 0.2s; text-align: left;
+}
+
+.nav-btn:hover { color: #b06ab3; background-color: #fdf2f2; }
+
+/* Style des cases Emploi du Temps */
+.sch-item {
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.75rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+
+@media print { 
+    .no-print { display: none !important; } 
+    body { background: white; }
+}
+
+
+/* Style des champs de saisie de notes */
+.grade-input {
+    width: 70px;
+    background-color: #f8fafc;
+    border: 2px solid #f1f5f9;
+    padding: 0.5rem;
+    border-radius: 12px;
+    font-weight: 800;
+    color: #b06ab3;
+    transition: all 0.2s;
+    outline: none;
+    text-align: center;
+}
+
+.grade-input:focus {
+    border-color: #ff5e62;
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(255, 94, 98, 0.1);
+}
+
+/* Style interne du bulletin PDF */
+#bulletin-pdf {
+    min-height: 29.7cm; /* Proche du format A4 */
+    background: white;
+    color: #1f2937;
+}
+
+#bulletin-pdf h2 {
+    letter-spacing: -1px;
+}
+
+/* Optimisation pour l'impression directe (Ctrl+P) */
+@media print {
+    .no-print { display: none !important; }
+    body { background: white !important; }
+    .app-view { display: block !important; }
+    #bulletin-pdf { box-shadow: none; border: none; padding: 0; }
+}
+
+/* Animation douce pour les lignes du tableau */
+#grades-table-body tr {
+    transition: transform 0.2s;
+}
+
+#grades-table-body tr:hover {
+    transform: translateX(5px);
+}
+
+
+.auth-view.hidden {
+    display: none;
+}
+
+/* Style spécifique pour les petits textes de navigation dans le login */
+.auth-view button {
+    transition: color 0.2s;
+}
+
+.auth-view button:hover {
+    color: #ff5e62;
+    text-decoration: underline;
+}
+
+/* Amélioration des inputs pour l'auth */
+.auth-view .input-field {
+    margin-bottom: 5px;
+}
+
+/* Transition douce entre les formulaires */
+.fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Animation de suppression */
+.fade-out {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.3s ease;
+}
+
+/* Style spécifique pour le bouton supprimer dans la liste */
+.btn-delete-item {
+    background-color: #fee2e2;
+    color: #ef4444;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.btn-delete-item:hover {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* Bouton de suppression rapide dans le tableau des notes */
+.text-red-300:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* Style de l'input d'ajout rapide */
+#quick-add-subject:focus {
+    background-color: white;
+    border: 1px solid #b06ab3;
+}
+
+/* Animation de sortie pour la suppression d'un élève */
+.fade-out {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: 0.3s ease;
+}
